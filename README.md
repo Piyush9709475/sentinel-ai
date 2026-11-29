@@ -1,5 +1,7 @@
 # Sentinel AI
 
+**Live demo:** [Open the dashboard](https://sentinel-ai-piyush.streamlit.app/) · [Source repository](https://github.com/Piyush9709475/sentinel-ai)
+
 Sentinel AI is a local security control plane for simulated AI-agent tool requests. It combines identity, least-privilege permissions, deterministic policy, synthetic Isolation Forest scoring, graph context, human approvals, and SQLite audit history.
 
 > **Prototype notice:** This is a demonstration, not a production security boundary. The ML evaluation uses synthetic data. All tools remain simulated: no real email is sent, file is read, or database is modified.
