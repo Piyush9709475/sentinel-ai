@@ -1,0 +1,42 @@
+services:
+  api:
+    build: .
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment: &sentinel-environment
+      SENTINEL_DEMO_MODE: ${SENTINEL_DEMO_MODE:-true}
+      SENTINEL_AGENT_DOCUMENT_TOKEN: ${SENTINEL_AGENT_DOCUMENT_TOKEN:-}
+      SENTINEL_AGENT_EMAIL_TOKEN: ${SENTINEL_AGENT_EMAIL_TOKEN:-}
+      SENTINEL_AGENT_DATABASE_TOKEN: ${SENTINEL_AGENT_DATABASE_TOKEN:-}
+      SENTINEL_REVIEWER_TOKEN: ${SENTINEL_REVIEWER_TOKEN:-}
+      SENTINEL_RATE_LIMIT_PER_MINUTE: ${SENTINEL_RATE_LIMIT_PER_MINUTE:-120}
+      SENTINEL_DB_PATH: /app/data/sentinel.db
+      SENTINEL_LLM_API_KEY: ${SENTINEL_LLM_API_KEY:-}
+      SENTINEL_LLM_BASE_URL: ${SENTINEL_LLM_BASE_URL:-https://api.openai.com/v1/chat/completions}
+      SENTINEL_LLM_MODEL: ${SENTINEL_LLM_MODEL:-gpt-4o-mini}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - sentinel-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      <<: *sentinel-environment
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - sentinel-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  sentinel-data:
